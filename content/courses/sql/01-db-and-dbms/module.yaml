@@ -1,3 +1,15 @@
-title: "БД и СУБД"
+title: "1. БД и СУБД"
 order: 1
-description: "Что такое базы данных и системы управления ими."
+lessons:
+  - slug: what-is-db-dbms
+    title: "Что такое БД, СУБД?"
+    file: 01-what-is-db-dbms.mdx
+  - slug: db-models
+    title: "Модели БД"
+    file: 02-db-models.mdx
+  - slug: db-objects
+    title: "Объекты БД"
+    file: 03-db-objects.mdx
+  - slug: query-processing
+    title: "Как БД обрабатывает запросы"
+    file: 04-query-processing.mdx

@@ -1,0 +1,53 @@
+---
+title: "3. ORDER BY / LIMIT"
+order: 4
+notion_url: https://app.notion.com/p/ff8677510581432398664144d5d13dc4
+---
+
+### Сортировка ORDER BY
+
+Еще один полезный оператор позволяющий структурировать полученный вывод.
+
+```sql
+SELECT <table_name.column_name_1>,
+       <table_name.column_name_2>,
+                …
+FROM <table_name>
+WHERE <table_name.column_name_1> = 30
+ORDER BY <table_name.column_name_1>;
+```
+ORDER BY  column_name  ASC/DESC
+
+Указание ASC/DESC опционально и необязательно
+
+ASC – по возрастанию(по умолчанию)<br />DESC – по убыванию
+
+### Ограничение числа срок в выводе - LIMIT
+
+LIMIT \<значение\>
+
+\<значение\> может быть числом (1, 2, 100 ит.д.),
+
+```sql
+SELECT <table_name.column_name_1>,
+       <table_name.column_name_2>,
+                …
+FROM <table_name>
+WHERE <table_name.column_name_1> = 30
+ORDER BY <table_name.column_name_1>
+
+LIMIT 1;
+```
+Можно использовать с OFFSET \<значение\> - Позволяет пропустить указанное число строк
+
+или писать LIMIT \<значение OFFSET \>,\<значение LIMIT \>
+
+### Последовательность выполнения команд
+
+Важный вопрос это в каком порядке рассмотренные команды будут выполняться в нашем скрипте. Вопреки нашему желанию выполнять команды сверху вниз, порядок будет следующий:
+
+1. FROM – взять нужные таблицы
+2. WHERE – произвести указанную фильтрацию
+3. SELECT – выбрать нужные колонки
+4. ORDER BY – произвести сортировку
+5. LIMIT

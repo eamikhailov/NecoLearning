@@ -1,0 +1,69 @@
+---
+title: "6. Редактирование записей"
+order: 7
+notion_url: https://app.notion.com/p/336f6d1f8cfd4b06892b7b412872e627
+---
+
+SHOW databases - описать команду SHOW, системные БД и что они содержат, поазать как SHOW может показать реальный код выполняемой команды<br />#todo
+
+#TODO соединить все команды примерами работы над одной и той же таблицей
+
+### INSERT / DELETE
+
+INSERT позволяет вставлять записи в таблицу
+
+```sql
+-- Var 1
+INSERT INTO table_name VALUES ( value_for_column1, value_for_column2 );
+
+-- Var 2
+INSERT INTO table_name VALUES
+( value1_for_column1, value1_for_column2 ),
+( value2_for_column1, value2_for_column2 ),
+( value3_for_column1, value3_for_column2 );
+
+-- Var 2
+INSERT INTO table_name (column1, column2)
+VALUES
+( value1_for_column1, value1_for_column2 ),
+( value2_for_column1, value2_for_column2 ),
+( value3_for_column1, value3_for_column2 );
+
+-- Var 4
+INSERT INTO table_name
+SELECT col1, col2
+FROM table1;
+
+-- var 5
+SELECT * INTO table_2 FROM table_1;
+```
+DELETE позволяет удалять записи из таблицы
+
+```sql
+DELETE
+FROM table_name
+WHERE col1 = 1
+```
+
+### UPDATE
+
+Используется для обновления занчений в строках таблицы
+
+```sql
+UPDATE table_1 SET column_1 = 'hi' WHERE column_1 is NULL;
+
+UPDATE table_1 SET column_1 = column_1 + 1000 WHERE column_1 < 2000;
+```
+
+### TRUNCATE TABLE
+
+ЧИстит данные из таблицы
+
+Что такое NULL
+
+1. AUTO INCREMENT
+2. ограничения
+1. Homework
+    1. Разработка ERD диаграммы чего-либо(магазин, школа и т.п.)
+    2. Создание Базы данных по ERD
+- Заполнение данными

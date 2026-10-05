@@ -1,3 +1,21 @@
-title: "Начальный уровень"
+title: "2. Начальный уровень"
 order: 2
-description: "Базовый синтаксис SQL: выборка, фильтрация, сортировка, группировка."
+lessons:
+  - slug: what-is-sql
+    title: "1. Что такое SQL?"
+    file: 01-what-is-sql.mdx
+  - slug: select-from-where
+    title: "2. SELECT, FROM, WHERE"
+    file: 02-select-from-where.mdx
+  - slug: hw-select
+    title: "2.1 ДЗ по SELECT"
+    file: 03-hw-select.mdx
+  - slug: order-by-limit
+    title: "3. ORDER BY / LIMIT"
+    file: 04-order-by-limit.mdx
+  - slug: data-types
+    title: "4. Типы данных"
+    file: 05-data-types.mdx
+  - slug: group-by-having
+    title: "5. GROUP BY & HAVING"
+    file: 06-group-by-having.mdx

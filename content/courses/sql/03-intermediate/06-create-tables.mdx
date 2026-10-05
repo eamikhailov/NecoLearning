@@ -1,0 +1,109 @@
+---
+title: "5. Создание таблиц"
+order: 6
+notion_url: https://app.notion.com/p/9a682cb57ec1409890f13bd32b25be51
+---
+
+<br />• Создание таблиц: CREATE TABLE.
+
+### CREATE
+
+Позволяет создавать БД
+
+```sql
+CREATE DATABASES my_db
+```
+Позволяет создавать таблицы в БД
+
+```sql
+CREATE TABLE table_name (
+			my_column_1 TEXT,
+			my_column_2 INT
+			)
+```
+
+<br />• Удаление таблиц: DROP TABLE.
+
+### DROP
+
+Позволяет удалять таблицы из БД
+
+```sql
+DROP TABLE table_name;
+```
+
+<br />• Изменение структуры таблиц: ALTER TABLE.
+
+### ALTER
+
+```sql
+-- добавить колонку
+ALTER TABLE table1 ADD COLUMN new_column <type> ;
+
+-- удалить колонку
+ALTER TABLE table1 DROP COLUMN new_column ;
+
+-- изменить колонку
+ALTER TABLE table1 Modify COLUMN new_column <new type>;
+ALTER TABLE table1 ALTER COLUMN new_column SET DEFAULT 25;
+```
+
+### **Первичный ключ (ПК)** – атрибут, однозначно определяющий каждый кортеж отношения и обеспечивающий уникальность строк таблицы, или набор атрибутов.
+
+Способы создания первичного ключа:
+
+```sql
+-- Добавление ключа при создании таблицы
+CREATE TABLE table_1 (
+id INT NOT NULL AUTO_INCREMENT,
+column_2 text NOT NULL,
+column_3 INT,
+column_4 FLOAT,
+PRIMARY KEY(id)
+)
+ADD COLUMN id INT NOT NULL AUTO_INCREMENT PRIMARY KEY;
+
+-- Добавление ключа в уже созданную таблицу
+ALTER TABLE table_1 ADD COLUMN id INT NOT NULL AUTO_INCREMENT PRIMARY KEY;
+
+-- Если вдруг надо сделать составной первичный ключ, то
+ALTER TABLE table_1 ADD CONSTRAINT clomun_2 PRIMARY KEY (id, column_2);
+```
+
+### **Внешний ключ** – это одно или несколько полей (атрибутов), которые являются первичными в другой таблице и значение которых заменяется значениями первичного ключа другой таблицы.
+
+Способы создания внешнего ключа:
+
+```sql
+-- Добавление внешнего ключа при создании таблицы
+CREATE TABLE table_1 (
+id INT NOT NULL AUTO_INCREMENT,
+column_2 text NOT NULL,
+column_3 INT,
+column_4 FLOAT,
+PRIMARY_KEY(id),
+CONSTRAINT 'fk_name' FOREIGN KEY ('column_2')
+REFERENCES table_2(column_1_from_table_2);
+)
+
+-- Добавление внешнего ключа в уже созданную таблицу
+ALTER TABLE table_1
+ADD CONSTRAINT name_of_constrain
+FOREIGN KEY (column_1_from_table_1)
+REFERENCES table_2(column_1_from_table_2);
+```
+
+**#TODO** Описать ON UPDATE CASCADE, ON DELETECASCADE
+
+**#TODO** Описать ограничения:
+
+not null
+
+значения по умолчанию - default \<value\> (может принимать функцию)
+
+1. Как создать новую таблицу в базе данных на основании результата SELECT запроса?
+2. Как создать новую пустую таблицу с полностью идентичной структурой какой-то существующей таблицы?
+
+### Как вставить в таблицу a все сроки, которые удаляются из таблицы b с помощью delete-запроса
+
+Довольно удобный момент, что CTE можно использовать не только с SELECT, но и с<br />другими операторами. Например, INSERT, DELETE и т.д. <br />Это позволяет решать некоторый класс задач (хоть и довольно экзотический).<br />Например, «Удалить все строки из таблицы A и тут же вставить удаленные строки<br />в другую таблицу B».<br />Такой запрос будет выглядеть следующим образом:<br />WITH moved_rows AS ( DELETE FROM products WHERE "date" \>= '2010-10-01' AND<br />"date" \< '2010-11-01' RETURNING \* ) INSERT INTO products_log SELECT \* FROM<br />moved_rows;<br />То есть в CTE мы производим удаление данных, после этого все удаленные строки<br />формируют таблицу moved_rows из-за использования RETURNING \*, а во внешнем<br />запросе мы вставляем все удаленные строки в таблицу products_log

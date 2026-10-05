@@ -1,3 +1,24 @@
-title: "Средний уровень"
+title: "3. Средний уровень"
 order: 3
-description: "Связи между таблицами, JOIN, подзапросы, CTE, создание и изменение таблиц."
+lessons:
+  - slug: relations-er
+    title: "Типы связей между таблицами, ER-диаграммы"
+    file: 01-relations-er.mdx
+  - slug: join
+    title: "1. JOIN – запрос из нескольких таблиц"
+    file: 02-join.mdx
+  - slug: subqueries-cte
+    title: "2. Подзапросы CTE, WITH"
+    file: 03-subqueries-cte.mdx
+  - slug: union-except-intersect
+    title: "3. UNION, EXCEPT, INTERSECT"
+    file: 04-union-except-intersect.mdx
+  - slug: case
+    title: "4. Условия - CASE"
+    file: 05-case.mdx
+  - slug: create-tables
+    title: "5. Создание таблиц"
+    file: 06-create-tables.mdx
+  - slug: edit-records
+    title: "6. Редактирование записей"
+    file: 07-edit-records.mdx

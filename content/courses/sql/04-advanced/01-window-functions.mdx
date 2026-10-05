@@ -1,0 +1,41 @@
+---
+title: "6. Window function"
+order: 1
+notion_url: https://app.notion.com/p/4fd2d7e18dc24c60962d00d29265a892
+---
+
+[https://habr.com/ru/articles/664000/](https://habr.com/ru/articles/664000/)
+
+## Пример как ононки упрощают код
+
+С использование оконок
+
+```sql
+select round(sum(tiv_2016), 2) as tiv_2016
+from ( select *,
+							count(*) over (partition by tiv_2015) as tiv_2015_cnt,
+							count(*) over (partition by lat, lon) as location_cnt
+        from insurance
+	    ) t -- every derived table must have its own alias
+where tiv_2015_cnt > 1
+  and location_cnt = 1
+```
+Без использования
+
+```sql
+SELECT ROUND(SUM(insurance.TIV_2016),2) AS TIV_2016
+FROM insurance
+WHERE insurance.TIV_2015 IN ( SELECT TIV_2015
+												      FROM insurance
+												      GROUP BY TIV_2015
+												      HAVING COUNT(*) > 1
+												    )
+    AND CONCAT(LAT, LON) IN ( SELECT CONCAT(LAT, LON)
+												      FROM insurance
+												      GROUP BY LAT , LON
+												      HAVING COUNT(*) = 1
+														)
+```
+Overall, Option 1 strikes a good balance between performance and readability. It leverages window functions to perform the necessary calculations efficiently while maintaining a clear and concise query structure.
+
+Source - [https://leetcode.com/problems/investments-in-2016/solutions/3551697/2-mysql-solutions-compared-and-explained/](https://leetcode.com/problems/investments-in-2016/solutions/3551697/2-mysql-solutions-compared-and-explained/)

@@ -1,3 +1,6 @@
-title: "Введение. Установка ПО"
+title: "0. Введение. Установка ПО"
 order: 0
-description: "Что понадобится для курса и как всё установить."
+lessons:
+  - slug: install
+    title: "0. Введение. Установка ПО"
+    file: 01-install.mdx

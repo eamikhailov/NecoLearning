@@ -1,3 +1,6 @@
 title: "Вопросы по SQL (срез знаний)"
 order: 6
-description: "Проверьте себя: вопросы по всему курсу."
+lessons:
+  - slug: sql-quiz
+    title: "Вопросы по SQL(срез знаний)"
+    file: 01-sql-quiz.mdx

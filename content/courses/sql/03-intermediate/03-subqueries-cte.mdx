@@ -1,0 +1,83 @@
+---
+title: "2. Подзапросы CTE, WITH"
+order: 3
+notion_url: https://app.notion.com/p/9004e457e49a40bf9064fb2e6d1b33ec
+---
+
+### Подзапросы CTE, WITH
+
+Подзапрос - это то же выражение с SELECT, но применяется внутри другого SELECT запроса.
+
+```sql
+-- example 1
+SELECT *
+FROM ( SELECT col1
+			 FROM table1
+		 ) as subquery
+
+-- example 2
+SELECT *
+FROM table_1 as t1
+WHERE t1.column1 IN ( SELECT col1 FROM table2 )
+```
+**Признак того что там нужен подзапрос:** когда над какой-то переменной нам надо совершить более 1го действия(например, сгруппировать по столбцу1 и посчитать сумму по столбцу2, а потом найти среднее значение этих сумм столбца2)
+
+Подзапрос:
+
+```sql
+WITH cte1 as (
+	SELECT col1
+	FROM table1
+)
+SELECT *
+FROM cte1
+```
+Обобщённое табличное выражение или CTE (Common Table Expressions) - это временный результирующий набор данных, к которому можно обращаться в последующем запросе. Для написания обобщённого табличного выражения используется оператор WITH.
+
+Выражение с WITH считается «временным», потому что результат не сохраняется где-либо на постоянной основе в схеме базы данных, а действует как временное представление, которое существует только на время выполнения запроса. Оно действительно только в том запросе, которому он принадлежит, что позволяет улучшить структуру запроса, не загрязняя глобальное пространство имён.
+
+```sql
+WITH cte1 as (
+	SELECT col1
+	FROM table1
+)
+SELECT col1
+FROM cte1
+```
+
+### Коррелирующие подзапросы
+
+Коррелированным подзапросом называется подзапрос, который ссылается на значения столбцов внешнего запроса.
+
+Коррелированный подзапрос выполняется для каждой строки основного запроса. В момент выполнения подзапроса значения столбцов внешнего запроса являются константами. Аналог цикла for.
+
+Следует обратить внимание на то, что использование коррелированных подзапросов может вызвать проблемы с производительностью, особенно если содержащий запрос возвращает много строк, так как коррелированный подзапрос будет выполняться для каждой строки содержащего запроса отдельно.
+
+```sql
+-- example 1
+SELECT t1.column_1 as c1,
+				( SELECT column_2 * 100
+					FROM table_1 t2
+					WHERE t1.column1 < t2.column_2) as metric
+FROM table_1 as t1
+```
+Задача решаемая с помощью коррелирующего подзапроса(попадалась на собеседовании в Тинькофф) - [https://leetcode.com/problems/nth-highest-salary/description/](https://leetcode.com/problems/nth-highest-salary/description/)<br />Решение этой задачи один из лучших примеров применения таких запросов:
+
+```sql
+SELECT Score,
+			( SELECT count(distinct Score)
+				FROM Scores
+				WHERE Score >= s.Score) as Rank
+FROM Scores s
+ORDER BY Score desc
+```
+
+### Рекурсивные CTE
+
+#TODO<br />[Рекурсивные СТЕ \| Интерактивный учебник по SQL \| SQL-tutorial.ru](http://www.sql-tutorial.ru/ru/book_recursive_cte.html)<br />[Рекурсивные SQL запросы / Хабр (habr.com)](https://habr.com/ru/articles/27439/)<br />[Иерархические (рекурсивные) запросы / Хабр (habr.com)](https://habr.com/ru/articles/43955/)
+
+[Recursion in SQL Explained Visually \| by Denis Lukichev \| The Startup \| Medium](https://medium.com/swlh/recursion-in-sql-explained-graphically-679f6a0f143b)
+
+Вот пример рекурсивного запроса, в котором суммируются числа от 1 до 100<br />WITH RECURSIVE t(n) AS ( VALUES (1) UNION ALL SELECT n+1 FROM t WHERE n \< 100 )<br />SELECT sum(n) FROM t;<br />Такие запросы имеют следующую структуру:<br />Сначала нерекурсивная часть<br />Затем UNION или UNION ALL<br />В конце рекурсивная часть, где можно обратиться к результату запроса<br />Вот более «рабочий» пример задачи, где это может быть полезно - классическая<br />задача на обход иерархической структуры
+
+[Postgres Pro Standard : Документация: 9.5: 7.8. Запросы WITH (Общие табличные выражения) : Компания Postgres Professional](https://postgrespro.ru/docs/postgrespro/9.5/queries-with)

@@ -1,3 +1,27 @@
-title: "Продвинутый уровень"
+title: "4. Продвинутый уровень"
 order: 4
-description: "Оконные функции, индексы, оптимизация, VIEW, процедуры и транзакции."
+lessons:
+  - slug: window-functions
+    title: "6. Window function"
+    file: 01-window-functions.mdx
+  - slug: indexes
+    title: "Индексы"
+    file: 02-indexes.mdx
+  - slug: query-optimization
+    title: "9. Оптимизация запросов"
+    file: 03-query-optimization.mdx
+  - slug: views-statistics
+    title: "7. VIEW, Немного статистики"
+    file: 04-views-statistics.mdx
+  - slug: stored-procedures
+    title: "Хранимые процедуры"
+    file: 05-stored-procedures.mdx
+  - slug: transactions
+    title: "Транзакции"
+    file: 06-transactions.mdx
+  - slug: arrays
+    title: "Массивы"
+    file: 07-arrays.mdx
+  - slug: db-design
+    title: "Проектирование БД"
+    file: 08-db-design.mdx
