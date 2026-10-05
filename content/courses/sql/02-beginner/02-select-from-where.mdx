@@ -1,0 +1,31 @@
+---
+title: 2. SELECT, FROM, WHERE
+order: 2
+---
+
+> Это урок-заглушка с placeholder-текстом. Настоящий текст будет выгружен из Notion.
+
+## Порядок выполнения
+
+Пишем запрос в порядке `SELECT → FROM → WHERE`, а база выполняет его в другом порядке:
+
+![Порядок выполнения запроса](../images/select-flow.svg)
+
+## Фильтрация строк
+
+```sql
+SELECT order_id, amount
+FROM orders
+WHERE amount > 1000
+  AND status = 'paid';
+```
+
+Операторы сравнения: `=`, `<>`, `<`, `>`, `<=`, `>=`, а также `BETWEEN`, `IN`, `LIKE`, `IS NULL`.
+
+## Практика
+
+<Exercise id="select-basic" />
+
+<Exercise title="Задание 2. Фильтр по городу" starter="SELECT *&#10;FROM customers&#10;WHERE ...">
+  Выведите всех клиентов из Санкт-Петербурга. Таблица `customers` содержит столбцы `id`, `name`, `city`.
+</Exercise>

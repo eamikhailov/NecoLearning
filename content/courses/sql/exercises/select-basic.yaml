@@ -1,0 +1,13 @@
+id: select-basic
+title: Задание 1. Дорогие заказы
+prompt: |
+  Выведите `order_id` и `amount` всех заказов дороже **5000** рублей.
+  Таблица `orders` содержит столбцы `order_id`, `customer_id`, `amount`, `status`.
+starter: |
+  SELECT
+  FROM orders
+  WHERE
+# Проверка решения появится позже (runner).
+# check:
+#   dataset: shop
+#   expected_query: SELECT order_id, amount FROM orders WHERE amount > 5000
