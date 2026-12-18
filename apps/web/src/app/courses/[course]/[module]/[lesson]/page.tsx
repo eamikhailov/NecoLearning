@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { MdxContent } from "@/components/mdx-content";
 import { extractHeadings, getCourses, getLesson } from "@/lib/content";
 import { cn } from "@/lib/utils";
@@ -38,16 +38,6 @@ export default async function LessonPage({ params }: Props) {
             <span>{module.title}</span>
           </nav>
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{lesson.title}</h1>
-          {lesson.notionUrl && (
-            <a
-              href={lesson.notionUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-2 inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
-            >
-              Исходник в Notion <ExternalLink className="size-3" />
-            </a>
-          )}
 
           <div className="lesson-prose prose prose-slate mt-8 max-w-none dark:prose-invert prose-headings:scroll-mt-20 prose-img:my-6">
             <MdxContent source={source} format={lesson.format} file={lesson.file} courseSlug={course.slug} />

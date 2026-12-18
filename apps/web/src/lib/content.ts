@@ -14,7 +14,6 @@ export type LessonMeta = {
   order: number;
   file: string; // абсолютный путь
   format: "md" | "mdx";
-  notionUrl?: string;
 };
 
 export type ModuleMeta = {
@@ -73,7 +72,6 @@ function loadLessons(moduleDir: string): LessonMeta[] {
         order: typeof data.order === "number" ? data.order : parsed.order,
         file,
         format: f.toLowerCase().endsWith(".mdx") ? "mdx" : "md",
-        notionUrl: data.notion_url,
       } satisfies LessonMeta;
     })
     .sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug));
