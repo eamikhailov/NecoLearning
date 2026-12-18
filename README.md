@@ -54,7 +54,6 @@ content/courses/sql/
 ---
 title: 2. SELECT, FROM, WHERE
 order: 2            # необязательно, иначе берётся из префикса NN
-notion_url: https://www.notion.so/...   # необязательно
 ---
 ```
 
