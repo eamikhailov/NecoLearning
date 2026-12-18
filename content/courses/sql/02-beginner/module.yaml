@@ -8,14 +8,14 @@ lessons:
     title: "2. SELECT, FROM, WHERE"
     file: 02-select-from-where.mdx
   - slug: hw-select
-    title: "2.1 ДЗ по SELECT"
+    title: "3. ДЗ по SELECT"
     file: 03-hw-select.mdx
   - slug: order-by-limit
-    title: "3. ORDER BY / LIMIT"
+    title: "4. ORDER BY / LIMIT"
     file: 04-order-by-limit.mdx
   - slug: data-types
-    title: "4. Типы данных"
+    title: "5. Типы данных"
     file: 05-data-types.mdx
   - slug: group-by-having
-    title: "5. GROUP BY & HAVING"
+    title: "6. GROUP BY & HAVING"
     file: 06-group-by-having.mdx

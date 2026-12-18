@@ -1,5 +1,5 @@
 ---
-title: "3. ORDER BY / LIMIT"
+title: "4. ORDER BY / LIMIT"
 order: 4
 ---
 
@@ -19,13 +19,13 @@ ORDER BY  column_name  ASC/DESC
 
 Указание ASC/DESC опционально и необязательно
 
-ASC – по возрастанию(по умолчанию)<br />DESC – по убыванию
+ASC – по возрастанию (по умолчанию)<br />DESC – по убыванию
 
-### Ограничение числа срок в выводе - LIMIT
+### Ограничение числа строк в выводе - LIMIT
 
 LIMIT \<значение\>
 
-\<значение\> может быть числом (1, 2, 100 ит.д.),
+\<значение\> — целое число (1, 2, 100 и т.д.).
 
 ```sql
 SELECT <table_name.column_name_1>,
@@ -34,12 +34,16 @@ SELECT <table_name.column_name_1>,
 FROM <table_name>
 WHERE <table_name.column_name_1> = 30
 ORDER BY <table_name.column_name_1>
-
 LIMIT 1;
 ```
-Можно использовать с OFFSET \<значение\> - Позволяет пропустить указанное число строк
+Можно использовать с OFFSET \<значение\> - позволяет пропустить указанное число строк. Например, пропустить первые 20 строк и вывести следующие 10:
 
-или писать LIMIT \<значение OFFSET \>,\<значение LIMIT \>
+```sql
+SELECT *
+FROM <table_name>
+ORDER BY <table_name.column_name_1>
+LIMIT 10 OFFSET 20;
+```
 
 ### Последовательность выполнения команд
 

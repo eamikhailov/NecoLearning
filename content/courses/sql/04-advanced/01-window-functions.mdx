@@ -1,21 +1,21 @@
 ---
-title: "6. Window function"
+title: "1. Window function"
 order: 1
 ---
 
 [https://habr.com/ru/articles/664000/](https://habr.com/ru/articles/664000/)
 
-## Пример как ононки упрощают код
+## Пример, как оконки упрощают код
 
-С использование оконок
+С использованием оконок
 
 ```sql
 select round(sum(tiv_2016), 2) as tiv_2016
 from ( select *,
-							count(*) over (partition by tiv_2015) as tiv_2015_cnt,
-							count(*) over (partition by lat, lon) as location_cnt
-        from insurance
-	    ) t -- every derived table must have its own alias
+              count(*) over (partition by tiv_2015) as tiv_2015_cnt,
+              count(*) over (partition by lat, lon) as location_cnt
+       from insurance
+     ) t -- у подзапроса во FROM должен быть алиас
 where tiv_2015_cnt > 1
   and location_cnt = 1
 ```
@@ -25,15 +25,15 @@ where tiv_2015_cnt > 1
 SELECT ROUND(SUM(insurance.TIV_2016),2) AS TIV_2016
 FROM insurance
 WHERE insurance.TIV_2015 IN ( SELECT TIV_2015
-												      FROM insurance
-												      GROUP BY TIV_2015
-												      HAVING COUNT(*) > 1
-												    )
+                              FROM insurance
+                              GROUP BY TIV_2015
+                              HAVING COUNT(*) > 1
+                            )
     AND CONCAT(LAT, LON) IN ( SELECT CONCAT(LAT, LON)
-												      FROM insurance
-												      GROUP BY LAT , LON
-												      HAVING COUNT(*) = 1
-														)
+                              FROM insurance
+                              GROUP BY LAT, LON
+                              HAVING COUNT(*) = 1
+                            )
 ```
 Overall, Option 1 strikes a good balance between performance and readability. It leverages window functions to perform the necessary calculations efficiently while maintaining a clear and concise query structure.
 

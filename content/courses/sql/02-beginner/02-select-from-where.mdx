@@ -80,7 +80,7 @@ WHERE <table_name.column_name_1> = 30;
 |  |  |
 | --- | --- |
 | Значение входит/не входит в диапазон | IN / NOT IN |
-| Значение является/не является пустым(нулём) | IS NULL / IS NOT NULL |
+| Значение является/не является пустым (нулём) | IS NULL / IS NOT NULL |
 | Значение находится между \* и \* | BETWEEN start AND end |
 | Такой же как | LIKE |
 
@@ -106,14 +106,14 @@ SELECT * FROM table1 WHERE column1 like '_text__'
 
 ```sql
 SELECT * FROM table1 WHERE column1 like '%text'
-SELECT * FROM table1 WHERE column1 like 'text&'
+SELECT * FROM table1 WHERE column1 like 'text%'
 SELECT * FROM table1 WHERE column1 like '%text%'
 SELECT * FROM table1 WHERE column1 like '%te%xt%'
 ```
-- \\ - экранирующий символ, нужен если надо найти спец.символы(те что выше) в тексте. Этот символ говорит движку SQL воспринимать следующий символ как символ, а не команду. Можно переопределить в рамках запроса командой ESCAPE
+- \\ - экранирующий символ, нужен если надо найти спец.символы (те что выше) в тексте. Этот символ говорит движку SQL воспринимать следующий символ как символ, а не команду. Можно переопределить в рамках запроса командой ESCAPE
 
     ```sql
-    SELECT * FROM table1 WHERE column1 like '!_%' ESCAPE ‘!’
+    SELECT * FROM table1 WHERE column1 like '!_%' ESCAPE '!'
     ```
 
 ### Последовательность выполнения команд
@@ -129,28 +129,28 @@ SELECT * FROM table1 WHERE column1 like '%te%xt%'
 Итак, у нас есть запрос:
 
 ```sql
-Select inst.st_id, inst.student_name, inst.group, COUNT(inst.st_id)
-From inst left join inst2 on inst. st_id = inst2. st_id Right join inst3 on inst. st_id = inst3. st_id
-WHERE student_name IS NOT NULL and inst.st_id > 15
-GROUP BY st_id, student_name, group
-HAVING COUNT(st_id) < 10
+Select inst.st_id, inst.student_name, inst.group_name, COUNT(inst.st_id)
+From inst left join inst2 on inst.st_id = inst2.st_id Right join inst3 on inst.st_id = inst3.st_id
+WHERE inst.student_name IS NOT NULL and inst.st_id > 15
+GROUP BY inst.st_id, inst.student_name, inst.group_name
+HAVING COUNT(inst.st_id) < 10
 ```
-Да, в этом запросе есть команды которые мы изучим позднее, но даже с подсветкой синтаксиса читать запрос довольно тяжело. Поэтому рекмондую придерживаться определенного стиля написания запросов. Сначала о том как это будет выглядеть:
+Да, в этом запросе есть команды которые мы изучим позднее, но даже с подсветкой синтаксиса читать запрос довольно тяжело. Поэтому рекомендую придерживаться определенного стиля написания запросов. Сначала о том как это будет выглядеть:
 
 ```sql
 SELECT inst.st_id,
-       inst.student_name   as student,
-       inst.group          as klass,
-       COUNT(inst.st_id)   as count_st
+       inst.student_name   AS student,
+       inst.group_name     AS klass,
+       COUNT(inst.st_id)   AS count_st
 FROM inst
-     LEFT JOIN inst2 ON inst. st_id = inst2. st_id
-     RIGHT JOIN inst3 ON inst. st_id = inst3. st_id
-WHERE student_name IS NOT NULL
-  and inst.st_id > 15
-GROUP BY st_id,
-	       student_name,
-	       group
-HAVING COUNT(st_id) < 10
+     LEFT JOIN inst2 ON inst.st_id = inst2.st_id
+     RIGHT JOIN inst3 ON inst.st_id = inst3.st_id
+WHERE inst.student_name IS NOT NULL
+  AND inst.st_id > 15
+GROUP BY inst.st_id,
+         inst.student_name,
+         inst.group_name
+HAVING COUNT(inst.st_id) < 10
 ```
 
 #### Правила оформления кода:
@@ -160,18 +160,18 @@ HAVING COUNT(st_id) < 10
 3. Начинать каждую строку с названия команды
 4. Команды SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY - располагать по левому краю без отступов
 5. Перед другими командами делать отступ
-6. В  SELECT располагать названия столбов друг под другом, а переименования с помощью AS сместить чтобы они были на одном уровне
-7. Названия таблиц после FROM и JOIN писать в этой же строке черех пробел
+6. В SELECT располагать названия столбцов друг под другом, а переименования с помощью AS сместить чтобы они были на одном уровне
+7. Названия таблиц после FROM и JOIN писать в этой же строке через пробел
 8. После WHERE первое условие писать через пробел, остальные на следующей строке
 9. Закрывающая скобка для подзапроса ставится на уровне с открывающей
-10. Комментарии писать сверху от комментируемого участка, если комментарий короткий(до 5 слов) можно попробовать уместить в той же строке что и комметируемый код.
+10. Комментарии писать сверху от комментируемого участка, если комментарий короткий (до 5 слов) можно попробовать уместить в той же строке что и комментируемый код.
 
 #### Правила наименования объектов:
 
-1. Названия объектов не должны содержать пробелы()
+1. Названия объектов не должны содержать пробелы
 2. Названия должны быть написаны в стиле *snake_case*
 3. Названия объектов должны содержать только латинские символы
-4. Названия объектов(а так же описание и комментарии) должны быть интуитивно понятны пользователю
+4. Названия объектов (а так же описание и комментарии) должны быть интуитивно понятны пользователю
 5. Необходимо давать максимально короткие имена
 
 [Руководство по стилю SQL · SQL style guide by Simon Holywell](https://www.sqlstyle.guide/ru/)

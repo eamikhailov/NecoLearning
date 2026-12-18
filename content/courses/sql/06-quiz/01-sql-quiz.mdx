@@ -1,17 +1,17 @@
 ---
-title: "Вопросы по SQL(срез знаний)"
+title: "Вопросы по SQL (срез знаний)"
 order: 1
 ---
 
 1. Что такое БД?
 2. Что такое СУБД?
-3. Какие знает СУБД?
+3. Какие знаешь СУБД?
 4. Какие типы БД знаешь?
 5. Что такое SQL?
 6. Типы групп команд в SQL
 7. Что делает команда SELECT?
 8. Что делает команда FROM?
-9. Могу ли эти команды существовать по отдельности?
+9. Могут ли эти команды существовать по отдельности?
 10. В чем разница между WHERE и HAVING?
 11. В чем разница между операторами DELETE, DROP, TRUNCATE ?
 12. Назови функции агрегации, которые знаешь
@@ -20,7 +20,7 @@ order: 1
     3. AVG
     4. COUNT
     5. SUM
-    6. GROUP_CONCAT
+    6. STRING_AGG
 13. Назови виды JOIN’ов
 14. Чем INNER, LEFT, RIGHT JOIN’ы отличаются друг от друга?
 15. Есть две таблицы по 10 строк:
@@ -38,8 +38,8 @@ order: 1
 
     ```sql
     SELECT column1,
-    			 SUM(column2)
-    			 -- (SELECT SUM(column1) FROM table1 t1 WHERE t1.column2>2)
+           SUM(column2)
+           -- (SELECT SUM(column1) FROM table1 t1 WHERE t1.column2>2)
     FROM table1
     WHERE column1 > 10
     GROUP BY column1

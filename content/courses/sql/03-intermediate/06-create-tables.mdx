@@ -1,5 +1,5 @@
 ---
-title: "5. Создание таблиц"
+title: "6. Создание таблиц"
 order: 6
 ---
 
@@ -10,15 +10,15 @@ order: 6
 Позволяет создавать БД
 
 ```sql
-CREATE DATABASES my_db
+CREATE DATABASE my_db;
 ```
 Позволяет создавать таблицы в БД
 
 ```sql
 CREATE TABLE table_name (
-			my_column_1 TEXT,
-			my_column_2 INT
-			)
+    my_column_1 TEXT,
+    my_column_2 INT
+);
 ```
 
 <br />• Удаление таблиц: DROP TABLE.
@@ -42,8 +42,10 @@ ALTER TABLE table1 ADD COLUMN new_column <type> ;
 -- удалить колонку
 ALTER TABLE table1 DROP COLUMN new_column ;
 
--- изменить колонку
-ALTER TABLE table1 Modify COLUMN new_column <new type>;
+-- изменить тип колонки
+ALTER TABLE table1 ALTER COLUMN new_column TYPE <new type>;
+
+-- задать значение по умолчанию
 ALTER TABLE table1 ALTER COLUMN new_column SET DEFAULT 25;
 ```
 
@@ -52,21 +54,21 @@ ALTER TABLE table1 ALTER COLUMN new_column SET DEFAULT 25;
 Способы создания первичного ключа:
 
 ```sql
--- Добавление ключа при создании таблицы
+-- Добавление ключа при создании таблицы.
+-- GENERATED ALWAYS AS IDENTITY - значение id заполняется автоматически (1, 2, 3, ...)
 CREATE TABLE table_1 (
-id INT NOT NULL AUTO_INCREMENT,
-column_2 text NOT NULL,
-column_3 INT,
-column_4 FLOAT,
-PRIMARY KEY(id)
-)
-ADD COLUMN id INT NOT NULL AUTO_INCREMENT PRIMARY KEY;
+    id INT GENERATED ALWAYS AS IDENTITY,
+    column_2 TEXT NOT NULL,
+    column_3 INT,
+    column_4 FLOAT,
+    PRIMARY KEY (id)
+);
 
--- Добавление ключа в уже созданную таблицу
-ALTER TABLE table_1 ADD COLUMN id INT NOT NULL AUTO_INCREMENT PRIMARY KEY;
+-- Добавление ключа в уже созданную таблицу (если первичного ключа в ней ещё нет)
+ALTER TABLE table_2 ADD COLUMN id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY;
 
--- Если вдруг надо сделать составной первичный ключ, то
-ALTER TABLE table_1 ADD CONSTRAINT clomun_2 PRIMARY KEY (id, column_2);
+-- Если вдруг надо сделать составной первичный ключ (в таблице без первичного ключа), то
+ALTER TABLE table_3 ADD CONSTRAINT table_3_pkey PRIMARY KEY (id, column_2);
 ```
 
 ### **Внешний ключ** – это одно или несколько полей (атрибутов), которые являются первичными в другой таблице и значение которых заменяется значениями первичного ключа другой таблицы.
@@ -76,23 +78,23 @@ ALTER TABLE table_1 ADD CONSTRAINT clomun_2 PRIMARY KEY (id, column_2);
 ```sql
 -- Добавление внешнего ключа при создании таблицы
 CREATE TABLE table_1 (
-id INT NOT NULL AUTO_INCREMENT,
-column_2 text NOT NULL,
-column_3 INT,
-column_4 FLOAT,
-PRIMARY_KEY(id),
-CONSTRAINT 'fk_name' FOREIGN KEY ('column_2')
-REFERENCES table_2(column_1_from_table_2);
-)
+    id INT GENERATED ALWAYS AS IDENTITY,
+    column_2 INT NOT NULL,
+    column_3 INT,
+    column_4 FLOAT,
+    PRIMARY KEY (id),
+    CONSTRAINT fk_name FOREIGN KEY (column_2)
+        REFERENCES table_2 (column_1_from_table_2)
+);
 
 -- Добавление внешнего ключа в уже созданную таблицу
 ALTER TABLE table_1
-ADD CONSTRAINT name_of_constrain
-FOREIGN KEY (column_1_from_table_1)
-REFERENCES table_2(column_1_from_table_2);
+    ADD CONSTRAINT name_of_constraint
+    FOREIGN KEY (column_1_from_table_1)
+    REFERENCES table_2 (column_1_from_table_2);
 ```
 
-**#TODO** Описать ON UPDATE CASCADE, ON DELETECASCADE
+**#TODO** Описать ON UPDATE CASCADE, ON DELETE CASCADE
 
 **#TODO** Описать ограничения:
 
@@ -103,6 +105,6 @@ not null
 1. Как создать новую таблицу в базе данных на основании результата SELECT запроса?
 2. Как создать новую пустую таблицу с полностью идентичной структурой какой-то существующей таблицы?
 
-### Как вставить в таблицу a все сроки, которые удаляются из таблицы b с помощью delete-запроса
+### Как вставить в таблицу a все строки, которые удаляются из таблицы b с помощью delete-запроса
 
 Довольно удобный момент, что CTE можно использовать не только с SELECT, но и с<br />другими операторами. Например, INSERT, DELETE и т.д. <br />Это позволяет решать некоторый класс задач (хоть и довольно экзотический).<br />Например, «Удалить все строки из таблицы A и тут же вставить удаленные строки<br />в другую таблицу B».<br />Такой запрос будет выглядеть следующим образом:<br />WITH moved_rows AS ( DELETE FROM products WHERE "date" \>= '2010-10-01' AND<br />"date" \< '2010-11-01' RETURNING \* ) INSERT INTO products_log SELECT \* FROM<br />moved_rows;<br />То есть в CTE мы производим удаление данных, после этого все удаленные строки<br />формируют таблицу moved_rows из-за использования RETURNING \*, а во внешнем<br />запросе мы вставляем все удаленные строки в таблицу products_log

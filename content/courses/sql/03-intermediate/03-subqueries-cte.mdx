@@ -1,5 +1,5 @@
 ---
-title: "2. Подзапросы CTE, WITH"
+title: "3. Подзапросы CTE, WITH"
 order: 3
 ---
 
@@ -11,38 +11,29 @@ order: 3
 -- example 1
 SELECT *
 FROM ( SELECT col1
-			 FROM table1
-		 ) as subquery
+       FROM table1
+     ) as subquery
 
 -- example 2
 SELECT *
 FROM table_1 as t1
 WHERE t1.column1 IN ( SELECT col1 FROM table2 )
 ```
-**Признак того что там нужен подзапрос:** когда над какой-то переменной нам надо совершить более 1го действия(например, сгруппировать по столбцу1 и посчитать сумму по столбцу2, а потом найти среднее значение этих сумм столбца2)
+**Признак того что там нужен подзапрос:** когда над какой-то переменной нам надо совершить более 1го действия (например, сгруппировать по столбцу1 и посчитать сумму по столбцу2, а потом найти среднее значение этих сумм столбца2)
 
-Подзапрос:
+CTE:
 
 ```sql
 WITH cte1 as (
-	SELECT col1
-	FROM table1
+    SELECT col1
+    FROM table1
 )
 SELECT *
 FROM cte1
 ```
 Обобщённое табличное выражение или CTE (Common Table Expressions) - это временный результирующий набор данных, к которому можно обращаться в последующем запросе. Для написания обобщённого табличного выражения используется оператор WITH.
 
-Выражение с WITH считается «временным», потому что результат не сохраняется где-либо на постоянной основе в схеме базы данных, а действует как временное представление, которое существует только на время выполнения запроса. Оно действительно только в том запросе, которому он принадлежит, что позволяет улучшить структуру запроса, не загрязняя глобальное пространство имён.
-
-```sql
-WITH cte1 as (
-	SELECT col1
-	FROM table1
-)
-SELECT col1
-FROM cte1
-```
+Выражение с WITH считается «временным», потому что результат не сохраняется где-либо на постоянной основе в схеме базы данных, а действует как временное представление, которое существует только на время выполнения запроса. Оно действительно только в том запросе, которому оно принадлежит, что позволяет улучшить структуру запроса, не загрязняя глобальное пространство имён.
 
 ### Коррелирующие подзапросы
 
@@ -55,20 +46,20 @@ FROM cte1
 ```sql
 -- example 1
 SELECT t1.column_1 as c1,
-				( SELECT column_2 * 100
-					FROM table_1 t2
-					WHERE t1.column1 < t2.column_2) as metric
+       ( SELECT MAX(t2.column_2) * 100
+         FROM table_1 as t2
+         WHERE t1.column_1 < t2.column_2 ) as metric
 FROM table_1 as t1
 ```
-Задача решаемая с помощью коррелирующего подзапроса(попадалась на собеседовании в Тинькофф) - [https://leetcode.com/problems/nth-highest-salary/description/](https://leetcode.com/problems/nth-highest-salary/description/)<br />Решение этой задачи один из лучших примеров применения таких запросов:
+Задача решаемая с помощью коррелирующего подзапроса (попадалась на собеседовании в Тинькофф) - [https://leetcode.com/problems/rank-scores/description/](https://leetcode.com/problems/rank-scores/description/)<br />Решение этой задачи один из лучших примеров применения таких запросов:
 
 ```sql
-SELECT Score,
-			( SELECT count(distinct Score)
-				FROM Scores
-				WHERE Score >= s.Score) as Rank
-FROM Scores s
-ORDER BY Score desc
+SELECT s.score,
+       ( SELECT count(distinct s2.score)
+         FROM scores as s2
+         WHERE s2.score >= s.score ) as rank
+FROM scores as s
+ORDER BY s.score desc
 ```
 
 ### Рекурсивные CTE

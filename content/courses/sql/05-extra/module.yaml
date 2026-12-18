@@ -1,12 +1,12 @@
-title: "5. Уровень который не нужен аналитику"
+title: "5. Уровень, который не нужен аналитику"
 order: 5
 lessons:
   - slug: db-deployment
-    title: "Развертывание БД"
+    title: "1. Развертывание БД"
     file: 01-db-deployment.mdx
   - slug: access-management
-    title: "Управления доступами"
+    title: "2. Управление доступами"
     file: 02-access-management.mdx
   - slug: functions
-    title: "Функции"
+    title: "3. Функции"
     file: 03-functions.mdx
