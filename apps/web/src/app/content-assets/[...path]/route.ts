@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { resolveAssetFile } from "@/lib/content";
+import { getAllAssetPaths, resolveAssetFile } from "@/lib/content";
 
 const TYPES: Record<string, string> = {
   ".png": "image/png",
@@ -11,6 +11,13 @@ const TYPES: Record<string, string> = {
   ".svg": "image/svg+xml",
   ".avif": "image/avif",
 };
+
+// При статическом экспорте каждая картинка становится файлом в out/content-assets/**
+export const dynamic = "force-static";
+
+export function generateStaticParams() {
+  return getAllAssetPaths().map((path) => ({ path }));
+}
 
 /** Раздаёт картинки из content/courses/** */
 export async function GET(_req: Request, ctx: RouteContext<"/content-assets/[...path]">) {

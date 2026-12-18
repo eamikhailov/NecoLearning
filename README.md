@@ -15,6 +15,12 @@ npm run dev
 
 Прод-сборка: `npm run build && npm run start`. Через Docker: `docker compose up --build`.
 
+## Публикация
+
+Сайт публикуется на GitHub Pages: при каждом пуше в `main` workflow `.github/workflows/deploy.yml` собирает статическую версию и выкладывает её.
+
+Собрать её локально: `STATIC_EXPORT=1 npm run build`, результат окажется в `apps/web/out`. Если сайт живёт в подпапке, её задаёт `NEXT_PUBLIC_BASE_PATH` (например `/NecoLearning`).
+
 ## Структура
 
 ```

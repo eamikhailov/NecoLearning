@@ -166,13 +166,29 @@ export function extractHeadings(source: string) {
   return out;
 }
 
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
+const ASSET_RE = /\.(png|jpe?g|gif|webp|svg|avif)$/i;
+
+/** Все картинки из content/courses/** — сегменты пути для статической сборки */
+export function getAllAssetPaths(): string[][] {
+  const out: string[][] = [];
+  const walk = (dir: string, parts: string[]) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (e.isDirectory()) walk(path.join(dir, e.name), [...parts, e.name]);
+      else if (ASSET_RE.test(e.name)) out.push([...parts, e.name]);
+    }
+  };
+  if (isDir(COURSES_DIR)) walk(COURSES_DIR, []);
+  return out;
+}
+
 /** Путь к картинке относительно файла урока -> URL раздачи */
 export function resolveAssetUrl(lessonFile: string, src: string) {
   if (/^(https?:|data:|\/)/.test(src)) return src;
   const abs = path.resolve(path.dirname(lessonFile), src);
   const rel = path.relative(COURSES_DIR, abs);
   if (rel.startsWith("..")) return src;
-  return `/content-assets/${rel.split(path.sep).map(encodeURIComponent).join("/")}`;
+  return `${BASE_PATH}/content-assets/${rel.split(path.sep).map(encodeURIComponent).join("/")}`;
 }
 
 export function resolveAssetFile(parts: string[]) {
